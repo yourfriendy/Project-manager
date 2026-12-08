@@ -112,6 +112,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     applyTheme(getThemePreference());
 
+    // Mobile tools drawer toggle
+    const toolsMenuBtn = document.getElementById('toolsMenuBtn');
+    const headerToolsMenu = document.getElementById('headerToolsMenu');
+    if (toolsMenuBtn && headerToolsMenu) {
+        toolsMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = headerToolsMenu.classList.toggle('open');
+            toolsMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        headerToolsMenu.addEventListener('click', () => {
+            headerToolsMenu.classList.remove('open');
+            toolsMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+        document.addEventListener('click', (e) => {
+            if (!headerToolsMenu.contains(e.target) && e.target !== toolsMenuBtn) {
+                headerToolsMenu.classList.remove('open');
+                toolsMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
     // Global modal & shortcuts handlers
     initModalCloseHandlers();
     shortcutsBtn.addEventListener('click', () => showModal(shortcutsModal));

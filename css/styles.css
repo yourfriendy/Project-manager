@@ -1401,3 +1401,91 @@ body.dark-theme .theme-icon-dark,
         font-size: 11px;
     }
 }
+
+/* --- Mobile Header Drawer & Specificity Polish --- */
+.mobile-only { display: none; }
+.desktop-only { display: inline-flex; }
+
+#toolsMenuBtn {
+    background: var(--button-secondary-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+button.template-card {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    justify-content: flex-start;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    width: 100%;
+    white-space: normal;
+}
+button.template-card:hover {
+    background: var(--bg-secondary);
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-md);
+}
+
+.app-footer {
+    margin-top: 48px;
+    padding: 18px 0 8px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    border-top: 1px solid var(--separator-color);
+}
+
+@media (max-width: 980px) {
+    header {
+        flex-wrap: nowrap;
+        padding: 10px 14px;
+    }
+    .mobile-only { display: inline-flex; }
+    .desktop-only { display: none; }
+
+    .header-controls {
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    #headerToolsMenu.header-group {
+        display: none;
+        position: fixed;
+        top: 62px;
+        left: 14px;
+        right: 14px;
+        z-index: 250;
+        padding: 10px;
+        border-radius: var(--radius-lg);
+        background: var(--modal-bg);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-lg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #headerToolsMenu.header-group.open {
+        display: grid;
+    }
+
+    #headerToolsMenu.header-group button.ghost-btn {
+        justify-content: flex-start;
+        padding: 11px 12px;
+        border-radius: 10px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 13.5px;
+    }
+}

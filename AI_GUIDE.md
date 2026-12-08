@@ -97,15 +97,15 @@ You are working on **Project-manager**. This file tells you where things are and
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-12-08: 52 files, 7,895 lines, 286 symbols. Biggest areas:_
+_2026-12-08: 52 files, 8,013 lines, 291 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
-| `js` | 9 | 2,249 |
+| `js` | 9 | 2,270 |
 | `Root` | 12 | 1,609 |
 | `brain` | 7 | 1,501 |
-| `css` | 1 | 1,403 |
-| `(root)` | 13 | 941 |
+| `css` | 1 | 1,491 |
+| `(root)` | 13 | 950 |
 | `.claude` | 3 | 91 |
 | `docs` | 3 | 50 |
 | `.cursor` | 1 | 17 |
