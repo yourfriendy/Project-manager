@@ -15,6 +15,31 @@ function openEditor(projectToLoad = null) {
     if (!editorInitialized) {
         editorModal.innerHTML = editorContentHTML;
         currentEditorInstance = initializeCodeEditor(editorModal, getProjects, saveProjects, closeEditor);
+
+        // Wire editor theme toggle button
+        const themeToggleBtnEditor = editorModal.querySelector('#themeToggleBtnEditor');
+        if (themeToggleBtnEditor) {
+            themeToggleBtnEditor.addEventListener('click', () => {
+                const currentTheme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            });
+            applyTheme(document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+        }
+
+        // Wire live preview viewport switcher (Desktop / Tablet / Mobile)
+        const previewIframe = editorModal.querySelector('#preview');
+        editorModal.querySelectorAll('.viewport-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                editorModal.querySelectorAll('.viewport-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (previewIframe) {
+                    previewIframe.classList.remove('viewport-tablet', 'viewport-mobile');
+                    if (btn.dataset.viewport === 'tablet') previewIframe.classList.add('viewport-tablet');
+                    if (btn.dataset.viewport === 'mobile') previewIframe.classList.add('viewport-mobile');
+                }
+            });
+        });
+
         editorInitialized = true;
     }
 
@@ -69,11 +94,16 @@ function closeEditor() {
 document.addEventListener('DOMContentLoaded', () => {
     const editorModal = document.getElementById('editorModal');
     const addProjectBtn = document.getElementById('addProjectBtn');
+    const emptyAddProjectBtn = document.getElementById('emptyAddProjectBtn');
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const fileUploader = document.getElementById('fileUploader');
     const shortcutsBtn = document.getElementById('shortcutsBtn');
     const shortcutsModal = document.getElementById('shortcutsModal');
     const okShortcuts = document.getElementById('okShortcuts');
+    const projectSearchInput = document.getElementById('projectSearchInput');
+    const projectSortSelect = document.getElementById('projectSortSelect');
+    const statGithubStatus = document.getElementById('statGithubStatus');
+    const statTelegramStatus = document.getElementById('statTelegramStatus');
 
     // Theme setup
     themeToggleBtn.addEventListener('click', () => {
@@ -87,8 +117,27 @@ document.addEventListener('DOMContentLoaded', () => {
     shortcutsBtn.addEventListener('click', () => showModal(shortcutsModal));
     okShortcuts.addEventListener('click', () => hideModal(shortcutsModal));
 
-    // Editor entry point
+    // Editor entry points
     addProjectBtn.addEventListener('click', () => openEditor());
+    if (emptyAddProjectBtn) {
+        emptyAddProjectBtn.addEventListener('click', () => openEditor());
+    }
+
+    // Search & sort listeners
+    if (projectSearchInput) {
+        projectSearchInput.addEventListener('input', renderProjectCards);
+    }
+    if (projectSortSelect) {
+        projectSortSelect.addEventListener('change', renderProjectCards);
+    }
+
+    // Quick status pill shortcuts
+    if (statGithubStatus) {
+        statGithubStatus.addEventListener('click', () => document.getElementById('githubSyncBtn').click());
+    }
+    if (statTelegramStatus) {
+        statTelegramStatus.addEventListener('click', () => document.getElementById('setupTelegramBtn').click());
+    }
 
     // Auto-save unsaved editor work on unload
     window.addEventListener('beforeunload', () => {
@@ -191,5 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initTelegram();
     initWebappPackager();
     initGitHubSync();
+    initStarterTemplates();
     renderProjectCards();
 });

@@ -93,17 +93,19 @@ You are working on **Project-manager**. This file tells you where things are and
 - Project-manager brain installed.
 - Refactored monolithic `Project_manager_new_virtion.html` into structured `index.html`, `css/styles.css`, and 9 modular `js/*.js` files; configured JS syntax check and GitHub Pages hosting.
 
+- Redesigned UI into Obsidian/Porcelain studio workspace with search/sort, live stats, starter templates, language badges, and responsive preview viewport switcher.
+
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-12-08: 52 files, 6,814 lines, 244 symbols. Biggest areas:_
+_2026-12-08: 52 files, 7,895 lines, 286 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
-| `js` | 9 | 2,071 |
+| `js` | 9 | 2,249 |
 | `Root` | 12 | 1,609 |
 | `brain` | 7 | 1,501 |
-| `(root)` | 13 | 835 |
-| `css` | 1 | 606 |
+| `css` | 1 | 1,403 |
+| `(root)` | 13 | 941 |
 | `.claude` | 3 | 91 |
 | `docs` | 3 | 50 |
 | `.cursor` | 1 | 17 |
